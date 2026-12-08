@@ -3,249 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mayur Sanap</title>
-<meta name="description" content="Mayur Sanap, Ph.D. candidate at NC State: embedded AI and ML for wearable health.">
+<title>Mayur Sanap · Embedded AI and ML for Wearable Health</title>
+<meta name="description" content="Mayur Sanap, Ph.D. candidate in ECE at NC State: embedded AI, on-device ML and ML for wearable health.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-  :root { --text:#1f2328; --muted:#59636e; --link:#0b5cad; --line:#e5e7eb; --accent:#8a1c1c; }
+  :root { --text:#1d2127; --muted:#5d6670; --faint:#8a929b; --link:#0b5cad; --line:#e6e8eb; --bg:#ffffff; --soft:#f7f6f3; --accent:#8a1c1c; --accent-soft:#f6eaea;
+          --sans: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --serif: "Source Serif 4", Georgia, "Times New Roman", serif; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--text); background:#fff; line-height:1.6; font-size:17px; }
-  main { max-width:1000px; margin:0 auto; padding:48px 24px 64px; }
+  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  body { margin:0; font-family:var(--serif); color:var(--text); background:var(--bg); line-height:1.62; font-size:17px; -webkit-font-smoothing:antialiased; }
   a { color:var(--link); text-decoration:none; }
   a:hover { text-decoration:underline; }
-  header { display:flex; gap:28px; align-items:center; margin-bottom:28px; }
-  header img { width:160px; height:160px; border-radius:50%; border:3px solid #f1f1f1; object-fit:cover; flex-shrink:0; }
-  h1 { font-size:2.2rem; margin:0 0 4px; font-weight:normal; }
-  .role { margin:0; color:var(--muted); }
-  .links { margin-top:10px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size:0.92rem; }
-  .links .resume::before { content:"·"; color:var(--muted); margin:0 8px; }
-  .links a + a::before { content:"·"; color:var(--muted); margin:0 8px; display:inline-block; }
-  nav { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size:0.92rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:8px 0; margin-bottom:8px; }
-  nav a { margin-right:20px; color:var(--text); }
-  h2 { font-size:1.3rem; font-weight:normal; margin:36px 0 12px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 28px; }
+
+  /* top bar */
+  .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; height:54px; font-family:var(--sans); font-size:.9rem; }
+  .topbar .brand { font-weight:600; color:var(--text); letter-spacing:.01em; }
+  .topbar nav a { color:var(--muted); margin-left:22px; }
+  .topbar nav a:hover { color:var(--accent); text-decoration:none; }
+
+  /* hero */
+  .hero { display:flex; gap:36px; align-items:center; padding:52px 0 36px; }
+  .hero img { width:190px; height:190px; border-radius:50%; object-fit:cover; flex-shrink:0; box-shadow:0 4px 18px rgba(0,0,0,.12); }
+  .hero h1 { font-family:var(--serif); font-weight:600; font-size:2.5rem; line-height:1.15; margin:0 0 6px; }
+  .hero .role { font-family:var(--sans); color:var(--muted); font-size:1rem; margin:0 0 12px; line-height:1.5; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; }
+  .tags span { font-family:var(--sans); font-size:.78rem; color:var(--accent); background:var(--accent-soft); padding:3px 10px; border-radius:999px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; font-family:var(--sans); font-size:.85rem; }
+  .links a { border:1px solid var(--line); border-radius:6px; padding:5px 11px; color:var(--text); background:#fff; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); text-decoration:none; }
+  .links .rl { color:var(--muted); align-self:center; margin-left:6px; }
+  .links a.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .links a.primary:hover { background:#6f1515; color:#fff; }
+
+  /* sections */
+  section { padding:8px 0 6px; }
+  h2 { font-family:var(--sans); font-size:.82rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:34px 0 18px; display:flex; align-items:center; gap:14px; }
+  h2::after { content:""; flex:1; height:1px; background:var(--line); }
   p { margin:0 0 14px; }
+  .callout { background:var(--soft); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 6px 6px 0; }
+
+  /* news */
   ul.news { list-style:none; padding:0; margin:0; }
-  ul.news li { margin-bottom:8px; display:flex; gap:12px; }
-  ul.news .date { color:var(--muted); min-width:92px; flex-shrink:0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size:0.9rem; padding-top:2px; }
-  .pub { display:flex; gap:20px; margin-bottom:24px; align-items:flex-start; }
-  .pub .thumb { width:220px; flex-shrink:0; }
-  .pub .thumb img { width:220px; height:130px; object-fit:cover; background:#fff; cursor:zoom-in; transition:box-shadow .15s; border:1px solid var(--line); border-radius:4px; }
-  .pub .thumb .ph { width:220px; height:130px; border:1px solid var(--line); border-radius:4px; background:#f7f5f2; display:flex; align-items:center; justify-content:center; color:var(--muted); font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:0.8rem; text-align:center; padding:8px; }
-  .pub .body { flex:1; }
-  @media (max-width:560px) { .pub { flex-direction:column; } }
-  .pub .title { font-weight:bold; }
-  .pub .authors, .pub .venue { font-size:0.95rem; }
-  .pub .venue { color:var(--muted); font-style:italic; }
-  .pub .venue a { font-style:normal; }
-  .pub .note { font-size:0.95rem; margin-top:2px; }
-  .me { font-weight:bold; }
-  h3 { font-size:1.02rem; font-weight:bold; color:var(--accent); margin:20px 0 10px; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  .proj { margin-bottom:12px; }
-  .proj b { font-weight:bold; }
-  footer { margin-top:48px; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--line); padding-top:12px; }
-  @media (max-width:560px) { header { flex-direction:column; text-align:center; } header img { width:120px; height:120px; } ul.news li { flex-direction:column; gap:0; } }
-  .pub .thumb img:hover { box-shadow:0 2px 10px rgba(0,0,0,.18); }
-  #lb { position:fixed; inset:0; background:rgba(20,20,20,.85); display:none; align-items:center; justify-content:center; z-index:50; cursor:zoom-out; padding:24px; }
+  ul.news li { display:flex; gap:18px; padding:5px 0; }
+  ul.news .date { font-family:var(--sans); font-size:.82rem; color:var(--faint); min-width:74px; flex-shrink:0; padding-top:3px; }
+  ul.news li.old { display:none; }
+  ul.news.all li.old { display:flex; }
+  .more { font-family:var(--sans); font-size:.85rem; background:none; border:none; color:var(--link); cursor:pointer; padding:6px 0; }
+
+  /* entries */
+  .item { display:flex; gap:24px; padding:16px; margin:0 -16px 6px; border-radius:10px; transition:background .15s; }
+  .item:hover { background:var(--soft); }
+  .thumb { width:230px; flex-shrink:0; }
+  .thumb img { width:230px; height:138px; object-fit:cover; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:zoom-in; display:block; }
+  .body { flex:1; min-width:0; }
+  .item h3 { font-family:var(--serif); font-size:1.06rem; font-weight:600; line-height:1.35; margin:0 0 4px; }
+  .authors { font-size:.94rem; color:var(--muted); }
+  .me { color:var(--text); font-weight:600; }
+  .meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0 6px; font-family:var(--sans); }
+  .venue { font-size:.75rem; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:2px 9px; border-radius:4px; }
+  .venue.wip { color:#7a5a00; background:#fbf1d6; }
+  .btn { font-size:.75rem; color:var(--text); border:1px solid var(--line); padding:1px 9px; border-radius:4px; background:#fff; }
+  .btn:hover { border-color:var(--link); color:var(--link); text-decoration:none; }
+  .note { font-size:.95rem; color:#353b42; margin:4px 0 0; }
+  .lead { color:var(--muted); font-size:.95rem; }
+  .also { font-size:.95rem; color:var(--muted); }
+
+  footer { border-top:1px solid var(--line); margin-top:40px; padding:18px 0 40px; font-family:var(--sans); font-size:.8rem; color:var(--faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  /* lightbox */
+  #lb { position:fixed; inset:0; background:rgba(15,15,15,.86); display:none; align-items:center; justify-content:center; z-index:50; cursor:zoom-out; padding:24px; }
   #lb.on { display:flex; }
-  #lb img { max-width:95vw; max-height:90vh; background:#fff; border-radius:6px; box-shadow:0 8px 40px rgba(0,0,0,.5); }
+  #lb img { max-width:95vw; max-height:90vh; background:#fff; border-radius:8px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+
+  @media (max-width:720px) {
+    .topbar nav { display:none; }
+    .hero { flex-direction:column; text-align:center; padding-top:36px; }
+    .hero img { width:140px; height:140px; }
+    .tags, .links { justify-content:center; }
+    .item { flex-direction:column; gap:12px; }
+    .thumb, .thumb img { width:100%; } .thumb img { height:auto; aspect-ratio:16/9; }
+    ul.news li { flex-direction:column; gap:0; }
+  }
 </style>
 </head>
 <body>
-<main>
 
-<header>
-  <img src="assets/photo.jpg" alt="Mayur Sanap" onerror="this.style.display='none'">
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="#top">Mayur Sanap</a>
+  <nav><a href="#about">About</a><a href="#news">News</a><a href="#current">Current work</a><a href="#research">Publications</a></nav>
+</div></div>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <img src="assets/photo.jpg" alt="Mayur Sanap">
   <div>
     <h1>Mayur Sanap</h1>
     <p class="role">Ph.D. Candidate, Electrical and Computer Engineering<br>NC State University · Raleigh, NC</p>
+    <div class="tags"><span>Embedded AI</span><span>On-device ML</span><span>Wearable health</span><span>Foundation models</span><span>Physics-informed ML</span></div>
     <div class="links">
-      <a href="mailto:msanap@ncsu.edu">Email</a><a href="https://scholar.google.com/citations?user=S5GfEiMAAAAJ">Google Scholar</a><a href="https://github.com/mayur-1997">GitHub</a><a href="https://www.linkedin.com/in/mayur-sanap/">LinkedIn</a><span class="resume">Resume (<a href="assets/Mayur_Sanap_Resume_EmbeddedAI.pdf" download>Embedded AI</a><a href="assets/Mayur_Sanap_Resume_ML_Wearables.pdf" download>ML &amp; Wearables</a>)</span>
+      <a class="primary" href="mailto:msanap@ncsu.edu">Email</a>
+      <a href="https://scholar.google.com/citations?user=S5GfEiMAAAAJ">Google Scholar</a>
+      <a href="https://github.com/mayur-1997">GitHub</a>
+      <a href="https://www.linkedin.com/in/mayur-sanap/">LinkedIn</a>
+      <span class="rl">Resume:</span>
+      <a href="assets/Mayur_Sanap_Resume_EmbeddedAI.pdf" download>Embedded AI</a>
+      <a href="assets/Mayur_Sanap_Resume_ML_Wearables.pdf" download>ML &amp; Wearables</a>
     </div>
   </div>
 </header>
 
-<nav><a href="#about">About</a><a href="#news">News</a><a href="#current">Current work</a><a href="#research">Research</a><a href="#projects">Projects</a></nav>
-
 <section id="about">
   <h2>About</h2>
-  <p>I am a Ph.D. candidate in Electrical and Computer Engineering at NC State University, advised by <a href="https://ece.ncsu.edu/people/ejlobato/">Prof. Edgar J. Lobaton</a> in the Active Robotic Sensing Lab. My research sits where machine learning meets embedded hardware: I build health AI that runs on real wearable devices, from benchmarking large respiratory audio foundation models to deploying compact INT8 models on low-power microcontrollers.</p>
-  <p>My recent work studies how respiratory audio foundation models hold up on wearable sensors and at clinical operating points (KDD RelSciFM 2026, ICML SD4H 2026, and a journal paper in revision), and how to run cough detection fully on-device: BCough (MDPI Electronics 2026), a chest-worn bone-conduction cough detector on the MAX78000, and on-device out-of-distribution filtering (IEEE EMBC 2026). I also use physics-informed finite-element modeling to study how sound travels through tissue and the vocal tract.</p>
-  <p>I am currently a Ph.D. Research Intern on the Healthcare AI team at Centific. I have worked in embedded systems since 2018, at IIT Bombay, SustLabs and Renesas Electronics, writing firmware and building sensor nodes and low-power IoT systems. At NC State, I have been a teaching assistant for Wearable AI and Neural Networks, and I mentor student teams building on-device cough detection.</p>
-  <p><b>I am looking for spring 2027 internships and full-time roles starting May 2027</b> in embedded systems, edge and on-device AI, and applied machine learning, in wearables and health and beyond. Feel free to reach out at <a href="mailto:msanap@ncsu.edu">msanap@ncsu.edu</a>.</p>
+  <p>I am a Ph.D. candidate in Electrical and Computer Engineering at NC State University, advised by <a href="https://ece.ncsu.edu/people/ejlobato/">Prof. Edgar J. Lobaton</a> in the Active Robotic Sensing Lab. My research sits where machine learning meets embedded hardware: I build health AI that runs on real wearable devices, from benchmarking large respiratory audio foundation models to deploying compact INT8 models on low-power microcontrollers.</p><p>My recent work studies how respiratory audio foundation models hold up on wearable sensors and at clinical operating points (KDD RelSciFM 2026, ICML SD4H 2026, and a journal paper in revision), and how to run cough detection fully on-device: BCough (MDPI Electronics 2026), a chest-worn bone-conduction cough detector on the MAX78000, and on-device out-of-distribution filtering (IEEE EMBC 2026). I also use physics-informed finite-element modeling to study how sound travels through tissue and the vocal tract.</p><p>I am currently a Ph.D. Research Intern on the Healthcare AI team at Centific. I have worked in embedded systems since 2018, at IIT Bombay, SustLabs and Renesas Electronics, writing firmware and building sensor nodes and low-power IoT systems. At NC State, I have been a teaching assistant for Wearable AI and Neural Networks, and I mentor student teams building on-device cough detection.</p><p class="callout"><b>I am looking for spring 2027 internships and full-time roles starting May 2027</b> in embedded systems, edge and on-device AI, and applied machine learning, in wearables and health and beyond. Feel free to reach out at <a href="mailto:msanap@ncsu.edu">msanap@ncsu.edu</a>.</p>
 </section>
 
 <section id="news">
   <h2>News</h2>
-  <ul class="news">
-    <li><span class="date">Oct 2026</span><span>Passed my Ph.D. preliminary exam.</span></li>
-    <li><span class="date">Oct 2026</span><span><i>SECURE-AI</i>, uncertainty quantification for trustworthy cough detection, released on <a href="https://arxiv.org/abs/2610.23937">arXiv</a>.</span></li>
-    <li><span class="date">Aug 2026</span><span>Presented <i>BCoughBench</i> at the KDD 2026 RelSciFM Workshop in Jeju, Korea.</span></li>
-    <li><span class="date">Jul 2026</span><span>On-device out-of-distribution cough detection paper presented at IEEE EMBC 2026 in Toronto.</span></li>
-    <li><span class="date">Jun 2026</span><span>Presented two engineering-education papers at the ASEE 2026 Annual Conference in Charlotte, NC.</span></li>
-    <li><span class="date">Jun 2026</span><span><i>Beyond Classification</i> accepted at the ICML 2026 SD4H Workshop (<a href="https://arxiv.org/abs/2606.15436">arXiv</a>).</span></li>
-    <li><span class="date">Jun 2026</span><span><i>BCoughBench</i> accepted at the KDD 2026 RelSciFM Workshop (<a href="https://arxiv.org/abs/2606.25116">arXiv</a>).</span></li>
-    <li><span class="date">May 2026</span><span><i>BCough</i> published in <i>MDPI Electronics</i> (<a href="https://doi.org/10.3390/electronics15091912">paper</a>).</span></li>
-    <li><span class="date">Jan 2026</span><span>Joined Centific as a Ph.D. Research Intern on the Healthcare AI team.</span></li>
-    <li><span class="date">Jun 2025</span><span>Presented the mussel 3D imaging system at the ASEE 2025 Annual Conference in Montreal.</span></li>
-    <li><span class="date">Dec 2024</span><span>Passed my Ph.D. qualifying exam.</span></li>
-    <li><span class="date">May 2023</span><span>Joined Renesas Electronics (Morrisville, NC) as an Application Engineer Intern.</span></li>
-    <li><span class="date">Jan 2023</span><span>Started my Ph.D. in ECE at NC State in Prof. Edgar Lobaton's Active Robotic Sensing Lab.</span></li>
+  <ul class="news" id="newslist">
+      <li><span class="date">Oct 2026</span><span>Passed my Ph.D. preliminary exam.</span></li>
+      <li><span class="date">Oct 2026</span><span><i>SECURE-AI</i>, uncertainty quantification for trustworthy cough detection, released on <a href="https://arxiv.org/abs/2610.23937">arXiv</a>.</span></li>
+      <li><span class="date">Aug 2026</span><span>Presented <i>BCoughBench</i> at the KDD 2026 RelSciFM Workshop in Jeju, Korea.</span></li>
+      <li><span class="date">Jul 2026</span><span>On-device out-of-distribution cough detection paper presented at IEEE EMBC 2026 in Toronto.</span></li>
+      <li><span class="date">Jun 2026</span><span>Presented two engineering-education papers at the ASEE 2026 Annual Conference in Charlotte, NC.</span></li>
+      <li><span class="date">Jun 2026</span><span><i>Beyond Classification</i> accepted at the ICML 2026 SD4H Workshop (<a href="https://arxiv.org/abs/2606.15436">arXiv</a>).</span></li>
+      <li class="old"><span class="date">Jun 2026</span><span><i>BCoughBench</i> accepted at the KDD 2026 RelSciFM Workshop (<a href="https://arxiv.org/abs/2606.25116">arXiv</a>).</span></li>
+      <li class="old"><span class="date">May 2026</span><span><i>BCough</i> published in <i>MDPI Electronics</i> (<a href="https://doi.org/10.3390/electronics15091912">paper</a>).</span></li>
+      <li class="old"><span class="date">Jan 2026</span><span>Joined Centific as a Ph.D. Research Intern on the Healthcare AI team.</span></li>
+      <li class="old"><span class="date">Jun 2025</span><span>Presented the mussel 3D imaging system at the ASEE 2025 Annual Conference in Montreal.</span></li>
+      <li class="old"><span class="date">Dec 2024</span><span>Passed my Ph.D. qualifying exam.</span></li>
+      <li class="old"><span class="date">May 2023</span><span>Joined Renesas Electronics (Morrisville, NC) as an Application Engineer Intern.</span></li>
+      <li class="old"><span class="date">Jan 2023</span><span>Started my Ph.D. in ECE at NC State in Prof. Edgar Lobaton's Active Robotic Sensing Lab.</span></li>
   </ul>
+  <button class="more" id="morebtn" type="button">Show all news ↓</button>
 </section>
 
 <section id="current">
   <h2>Current work</h2>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/pcb_thumb.jpg" data-full="assets/papers/pcb_full.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">Wearable cough-monitor hardware: custom MAX78000 board and SensorTile.box data-collection unit</div>
-      <div class="note">With lab teammates, designing the next-generation cough monitor: a custom 4-layer MAX78000 board (Cough Monitor V2) that brings the microphone, sensor interfaces and neural accelerator onto one PCB. In parallel, building a SensorTile.box-based data-collection unit for recording synchronized on-body audio and motion data for future studies.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/fm2mcu.png" alt=""></div>
-    <div class="body">
-      <div class="title">FM2MCU-Bench: from health foundation models to microcontrollers</div>
-      <div class="note">Distilling 5 health-audio foundation models into 8K–182K-parameter INT8 student models compiled for 4 microcontrollers from 3 vendors (MAX78000, STM32N6, STM32U5, ESP32-S3). On validation, students keep 95–101% of the teacher's AUROC on 3 disease tasks, with at most 0.003 AUROC lost to INT8 quantization. On-board latency and energy profiling is in progress.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/vocal_thumb.jpg" data-full="assets/papers/vocal_full.png" alt=""></div>
-    <div class="body">
-      <div class="title">MRI-to-voice: physics-informed vocal tract acoustics</div>
-      <div class="note">A pipeline from MRI to voice: nnU-Net airway segmentation, FEniCSx Helmholtz finite-element acoustics, and formant prediction. The FEM solver is validated on 43 of 44 3D-printed vocal tracts, and fast 1D tube models match 3D FEM formants within 1.3–1.9% on unseen speakers.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/gel_thumb.jpg" data-full="assets/papers/gel_full.png" alt=""></div>
-    <div class="body">
-      <div class="title">Bone conduction through tissue: gel phantom FEM and sim-to-real</div>
-      <div class="note">A validated FEniCSx finite-element simulator of bone conduction through a gel phantom, a 22-position sensor protocol, and a PyTorch sim-to-real pipeline (CORAL, DANN). A locking-free formulation cut the error against measured tones from 16.0 to 7.0 dB.</div>
-    </div>
-  </div>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/pcb_thumb.jpg" data-full="assets/papers/pcb_full.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>Wearable cough-monitor hardware: custom MAX78000 board and SensorTile.box data-collection unit</h3>
+        
+        <div class="meta"><span class="venue wip">In progress</span></div>
+        <p class="note">With lab teammates, designing the next-generation cough monitor: a custom 4-layer MAX78000 board (Cough Monitor V2) that brings the microphone, sensor interfaces and neural accelerator onto one PCB. In parallel, building a SensorTile.box-based data-collection unit for recording synchronized on-body audio and motion data for future studies.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/fm2mcu.png" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>FM2MCU-Bench: from health foundation models to microcontrollers</h3>
+        
+        <div class="meta"><span class="venue wip">In progress</span></div>
+        <p class="note">Distilling 5 health-audio foundation models into 8K–182K-parameter INT8 student models compiled for 4 microcontrollers from 3 vendors (MAX78000, STM32N6, STM32U5, ESP32-S3). On validation, students keep 95–101% of the teacher's AUROC on 3 disease tasks, with at most 0.003 AUROC lost to INT8 quantization. On-board latency and energy profiling is in progress.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/vocal_thumb.jpg" data-full="assets/papers/vocal_full.png" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>MRI-to-voice: physics-informed vocal tract acoustics</h3>
+        
+        <div class="meta"><span class="venue wip">In progress</span></div>
+        <p class="note">A pipeline from MRI to voice: nnU-Net airway segmentation, FEniCSx Helmholtz finite-element acoustics, and formant prediction. The FEM solver is validated on 43 of 44 3D-printed vocal tracts, and fast 1D tube models match 3D FEM formants within 1.3–1.9% on unseen speakers.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/gel_thumb.jpg" data-full="assets/papers/gel_full.png" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>Bone conduction through tissue: gel phantom FEM and sim-to-real</h3>
+        
+        <div class="meta"><span class="venue wip">In progress</span></div>
+        <p class="note">A validated FEniCSx finite-element simulator of bone conduction through a gel phantom, a 22-position sensor protocol, and a PyTorch sim-to-real pipeline (CORAL, DANN). A locking-free formulation cut the error against measured tones from 16.0 to 7.0 dB.</p>
+      </div>
+    </article>
 </section>
 
 <section id="research">
-  <h2>Research</h2>
-  <p>Full list on <a href="https://scholar.google.com/citations?user=S5GfEiMAAAAJ">Google Scholar</a>.</p>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/coughbench.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">CoughBench: Evaluating Respiratory Acoustic Foundation Models for Clinical Deployment from Smartphones to Real Wearable Hardware</div>
-      <div class="authors"><span class="me">Mayur Sanap</span>, Prasanna Desikan, Edgar Lobaton</div>
-      <div class="venue">Journal of Healthcare Informatics Research (in revision)</div>
-      <div class="note">5 foundation models on 43 phone and wearable tasks. High AUROC hid clinical failure: the best model caught only 19% of PCR-confirmed COVID-19 at 95% specificity.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/regression.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">Beyond Classification: A Cough Regression Benchmark for Respiratory Acoustic Foundation Models</div>
-      <div class="authors"><span class="me">Mayur Sanap</span>, Prasanna Desikan, Edgar Lobaton</div>
-      <div class="venue">ICML SD4H Workshop, 2026 · <a href="https://arxiv.org/abs/2606.15436">Paper</a> · <a href="https://github.com/mayur-1997/cough-regression-benchmark">Code</a></div>
-      <div class="note">Predicting age, BMI and clinical scores from cough. A small MLP head beats linear probing in 23 of 30 model–task cases.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/bcoughbench.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">BCoughBench: Benchmarking Respiratory Acoustic Foundation Models Under Body-Coupled Wearable Sensor Conditions</div>
-      <div class="authors"><span class="me">Mayur Sanap</span>, Prasanna Desikan, Edgar Lobaton</div>
-      <div class="venue">KDD RelSciFM Workshop, 2026 · <a href="https://arxiv.org/abs/2606.25116">Paper</a> · <a href="https://github.com/mayur-1997/bcoughbench">Code</a></div>
-      <div class="note">5 foundation models on 12 tasks under 5 simulated in-ear and bone/vibration sensors. Mean AUROC fell from 0.79 on phones to 0.69–0.72.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/bcough.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">BCough: Design and Evaluation of a Bone-Conduction-Embedded AI Platform for On-Device Cough Detection</div>
-      <div class="authors"><span class="me">Mayur Sanap</span>, J. de la Viesca, A. Shah, S. Dalal, J. Twiddy, M. Daniele, Edgar Lobaton</div>
-      <div class="venue">MDPI Electronics, 2026 · <a href="https://doi.org/10.3390/electronics15091912">Paper</a> · <a href="https://github.com/mayur-1997/bcough">Code</a></div>
-      <div class="note">Chest-worn cough detector on MAX78000: INT8 CNN in 90 KB of RAM, 15–16 ms and ~20 µJ per inference, 0.80 macro-F1 (leave-one-subject-out).</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/embc_ood.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">On-Device Robust Cough Detection with Out-of-Distribution Detection for Real-World Acoustic Monitoring</div>
-      <div class="authors">F. Xiang, <span class="me">Mayur Sanap</span>, K. Wang, J. de la Viesca, Edgar Lobaton</div>
-      <div class="venue">IEEE EMBC, 2026 · <a href="https://github.com/mayur-1997/Multimodal-Cough-Detection-On-Edge">Code</a></div>
-      <div class="note">A wearable cough detector (air- and bone-conduction audio plus IMU) with a parameter-free out-of-distribution filter running alongside the INT8 CNN on the MAX78000. At 41.5% out-of-distribution contamination, it raised precision by 9.1 points and cut the false-positive rate from 43% to 29% (offline evaluation).</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/secureai.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">SECURE-AI: Multi-Signal Uncertainty Quantification for Trustworthy Acoustic Cough Detection</div>
-      <div class="authors">S. Solkhan, F. Xiang, <span class="me">Mayur Sanap</span>, G. Khatri, Edgar Lobaton</div>
-      <div class="venue">arXiv:2610.23937, 2026 · <a href="https://arxiv.org/abs/2610.23937">Paper</a> · <a href="https://github.com/mayur-1997/secure-ai">Code</a></div>
-      <div class="note">Combines Monte Carlo dropout, temperature scaling and Mahalanobis distance to flag cough predictions that should not be trusted. Filtering removes about two-thirds of false positives while keeping 90% of true positives, raising precision from 59.9% to about 80%. Student-led work that I mentored.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/asee_aiguide.png" alt=""></div>
-    <div class="body">
-      <div class="title">AI as a Constrained Guide: Measuring Knowledge Transfer in a Graduate Engineering Course</div>
-      <div class="authors"><span class="me">Mayur Sanap</span>, I. Pai Raikar, M. H. Mondol, C. Marette, Edgar Lobaton</div>
-      <div class="venue">ASEE Annual Conference, 2026 · <a href="https://peer.asee.org/59354">Paper</a></div>
-      <div class="note">Students drafted project proposals with a deliberately constrained AI assistant, to separate knowledge gained in the course from skill at using the AI tool.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/asee_wearable.png" alt=""></div>
-    <div class="body">
-      <div class="title">From Sensors to AI: A Faculty View of a Project-Based Wearable Course in ECE</div>
-      <div class="authors">P. Wang, <span class="me">Mayur Sanap</span>, Edgar Lobaton</div>
-      <div class="venue">ASEE Annual Conference, 2026 · <a href="https://nemo.asee.org/public/conferences/374/papers/51088/view">Paper</a></div>
-      <div class="note">Design and evaluation of an undergraduate course where ECE students build health wearables with sensors, microcontrollers with neural accelerators, and TinyML.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/mussel.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">AI-Driven Mussel Behavior Monitoring Using an Accessible 3D Imaging System</div>
-      <div class="authors"><span class="me">Mayur Sanap</span>, A. Badalamenti, D. Ayyappan, S. Banerjee, D. M. Urieta, C. Cooper, M. Daniele, J. Reynolds, J. F. Levine, A. Bozkurt, Edgar Lobaton</div>
-      <div class="venue">ASEE Annual Conference, 2025 · <a href="https://doi.org/10.18260/1-2--55947">Paper</a> · <a href="https://github.com/mayur-1997/Mussel-3DImager">Code</a> · <a href="https://www.youtube.com/watch?v=Asff8yX_VgY">Video</a></div>
-      <div class="note">Low-cost ESP32-CAM turntable that images mussels from many angles, with NeRF (Nerfstudio) 3D reconstruction.</div>
-    </div>
-  </div>
-  <div class="pub">
-    <div class="thumb"><img src="assets/papers/jbe_node.jpg" alt=""></div>
-    <div class="body">
-      <div class="title">Data-Driven Virtual Sensing for Spatial Distribution of Temperature and Humidity</div>
-      <div class="authors">A. Kowli, V. Rani, <span class="me">Mayur Sanap</span></div>
-      <div class="venue">Journal of Building Engineering (Elsevier), 2022 · <a href="https://doi.org/10.1016/j.jobe.2022.105726">Paper</a></div>
-      <div class="note">Fine-grained indoor temperature and humidity sensing with fewer physical sensors: a correlation-based method picks where to place sensors, and regression-based virtual sensors estimate the rest. Data came from battery-powered wireless sensor nodes deployed in real buildings.</div>
-    </div>
-  </div>
-  </div>
-  </div>
+  <h2>Publications</h2>
+  <p class="lead">Full list on <a href="https://scholar.google.com/citations?user=S5GfEiMAAAAJ">Google Scholar</a>. <span class="me">Bold</span> marks my name.</p>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/coughbench.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>CoughBench: Evaluating Respiratory Acoustic Foundation Models for Clinical Deployment from Smartphones to Real Wearable Hardware</h3>
+        <div class="authors"><span class="me">Mayur Sanap</span>, Prasanna Desikan, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">Journal of Healthcare Informatics Research (in revision)</span></div>
+        <p class="note">5 foundation models on 43 phone and wearable tasks. High AUROC hid clinical failure: the best model caught only 19% of PCR-confirmed COVID-19 at 95% specificity.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/regression.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>Beyond Classification: A Cough Regression Benchmark for Respiratory Acoustic Foundation Models</h3>
+        <div class="authors"><span class="me">Mayur Sanap</span>, Prasanna Desikan, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">ICML SD4H Workshop, 2026</span><a class="btn" href="https://arxiv.org/abs/2606.15436">Paper</a><a class="btn" href="https://github.com/mayur-1997/cough-regression-benchmark">Code</a></div>
+        <p class="note">Predicting age, BMI and clinical scores from cough. A small MLP head beats linear probing in 23 of 30 model–task cases.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/bcoughbench.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>BCoughBench: Benchmarking Respiratory Acoustic Foundation Models Under Body-Coupled Wearable Sensor Conditions</h3>
+        <div class="authors"><span class="me">Mayur Sanap</span>, Prasanna Desikan, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">KDD RelSciFM Workshop, 2026</span><a class="btn" href="https://arxiv.org/abs/2606.25116">Paper</a><a class="btn" href="https://github.com/mayur-1997/bcoughbench">Code</a></div>
+        <p class="note">5 foundation models on 12 tasks under 5 simulated in-ear and bone/vibration sensors. Mean AUROC fell from 0.79 on phones to 0.69–0.72.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/bcough.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>BCough: Design and Evaluation of a Bone-Conduction-Embedded AI Platform for On-Device Cough Detection</h3>
+        <div class="authors"><span class="me">Mayur Sanap</span>, J. de la Viesca, A. Shah, S. Dalal, J. Twiddy, M. Daniele, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">MDPI Electronics, 2026</span><a class="btn" href="https://doi.org/10.3390/electronics15091912">Paper</a><a class="btn" href="https://github.com/mayur-1997/bcough">Code</a></div>
+        <p class="note">Chest-worn cough detector on MAX78000: INT8 CNN in 90 KB of RAM, 15–16 ms and ~20 µJ per inference, 0.80 macro-F1 (leave-one-subject-out).</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/embc_ood.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>On-Device Robust Cough Detection with Out-of-Distribution Detection for Real-World Acoustic Monitoring</h3>
+        <div class="authors">F. Xiang, <span class="me">Mayur Sanap</span>, K. Wang, J. de la Viesca, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">IEEE EMBC, 2026</span><a class="btn" href="https://github.com/mayur-1997/Multimodal-Cough-Detection-On-Edge">Code</a></div>
+        <p class="note">A wearable cough detector (air- and bone-conduction audio plus IMU) with a parameter-free out-of-distribution filter running alongside the INT8 CNN on the MAX78000. At 41.5% out-of-distribution contamination, it raised precision by 9.1 points and cut the false-positive rate from 43% to 29% (offline evaluation).</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/secureai.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>SECURE-AI: Multi-Signal Uncertainty Quantification for Trustworthy Acoustic Cough Detection</h3>
+        <div class="authors">S. Solkhan, F. Xiang, <span class="me">Mayur Sanap</span>, G. Khatri, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">arXiv:2610.23937, 2026</span><a class="btn" href="https://arxiv.org/abs/2610.23937">Paper</a><a class="btn" href="https://github.com/mayur-1997/secure-ai">Code</a></div>
+        <p class="note">Combines Monte Carlo dropout, temperature scaling and Mahalanobis distance to flag cough predictions that should not be trusted. Filtering removes about two-thirds of false positives while keeping 90% of true positives, raising precision from 59.9% to about 80%. Student-led work that I mentored.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/asee_aiguide.png" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>AI as a Constrained Guide: Measuring Knowledge Transfer in a Graduate Engineering Course</h3>
+        <div class="authors"><span class="me">Mayur Sanap</span>, I. Pai Raikar, M. H. Mondol, C. Marette, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">ASEE Annual Conference, 2026</span><a class="btn" href="https://peer.asee.org/59354">Paper</a></div>
+        <p class="note">Students drafted project proposals with a deliberately constrained AI assistant, to separate knowledge gained in the course from skill at using the AI tool.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/asee_wearable.png" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>From Sensors to AI: A Faculty View of a Project-Based Wearable Course in ECE</h3>
+        <div class="authors">P. Wang, <span class="me">Mayur Sanap</span>, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">ASEE Annual Conference, 2026</span><a class="btn" href="https://nemo.asee.org/public/conferences/374/papers/51088/view">Paper</a></div>
+        <p class="note">Design and evaluation of an undergraduate course where ECE students build health wearables with sensors, microcontrollers with neural accelerators, and TinyML.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/mussel.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>AI-Driven Mussel Behavior Monitoring Using an Accessible 3D Imaging System</h3>
+        <div class="authors"><span class="me">Mayur Sanap</span>, A. Badalamenti, D. Ayyappan, S. Banerjee, D. M. Urieta, C. Cooper, M. Daniele, J. Reynolds, J. F. Levine, A. Bozkurt, Edgar Lobaton</div>
+        <div class="meta"><span class="venue">ASEE Annual Conference, 2025</span><a class="btn" href="https://doi.org/10.18260/1-2--55947">Paper</a><a class="btn" href="https://github.com/mayur-1997/Mussel-3DImager">Code</a><a class="btn" href="https://www.youtube.com/watch?v=Asff8yX_VgY">Video</a></div>
+        <p class="note">Low-cost ESP32-CAM turntable that images mussels from many angles, with NeRF (Nerfstudio) 3D reconstruction.</p>
+      </div>
+    </article>
+    <article class="item">
+      <div class="thumb"><img src="assets/papers/jbe_node.jpg" alt="" loading="lazy"></div>
+      <div class="body">
+        <h3>Data-Driven Virtual Sensing for Spatial Distribution of Temperature and Humidity</h3>
+        <div class="authors">A. Kowli, V. Rani, <span class="me">Mayur Sanap</span></div>
+        <div class="meta"><span class="venue">Journal of Building Engineering (Elsevier), 2022</span><a class="btn" href="https://doi.org/10.1016/j.jobe.2022.105726">Paper</a></div>
+        <p class="note">Fine-grained indoor temperature and humidity sensing with fewer physical sensors: a correlation-based method picks where to place sensors, and regression-based virtual sensors estimate the rest. Data came from battery-powered wireless sensor nodes deployed in real buildings.</p>
+      </div>
+    </article>
+  <p class="also">More code on <a href="https://github.com/mayur-1997">GitHub</a>, including an <a href="https://github.com/mayur-1997/pepper-voice-assistant">offline voice assistant for the Pepper robot</a> (Whisper + Phi-3.5 on Jetson AGX Orin), an <a href="https://github.com/mayur-1997/Edge-to-Cloud-Framework-for-Wearable-Devices">edge-to-cloud wearable platform</a> (ESP32-C3 BLE, iOS app, AWS) and <a href="https://github.com/mayur-1997/NiclaVoice-CoughDetection">cough detection on the Nicla Voice</a> (mentored).</p>
 </section>
 
-<section id="projects">
-  <h2>Projects</h2>
-
-  <h3>Embedded systems and edge AI</h3>
-  <div class="proj"><b>BCough firmware.</b> FreeRTOS C on MAX78000: DMA-driven 16 kHz audio (I2S/PDM), I2C IMU, on-chip mel front end and INT8 inference in 90 KB of RAM. <a href="https://github.com/mayur-1997/bcough">Code</a></div>
-  <div class="proj"><b>Air/bone-conduction fusion.</b> Band-gated fusion of air and bone-conduction audio into one spectrogram, halving the model input; runs on MAX78000 at 14–15 ms.</div>
-  <div class="proj"><b>Edge-to-cloud wearable platform.</b> ESP32-C3 BLE firmware, an iOS app and an AWS backend. <a href="https://github.com/mayur-1997/Edge-to-Cloud-Framework-for-Wearable-Devices">Code</a></div>
-  <div class="proj"><b>Mussel 3D imager.</b> ESP32-CAM and servo turntable with 3D-printed parts, feeding NeRF 3D reconstruction of mussels. <a href="https://github.com/mayur-1997/Mussel-3DImager">Code</a></div>
-  <div class="proj"><b>Offline voice assistant for Pepper.</b> Whisper + Phi-3.5 on a Jetson AGX Orin, no cloud, for conversations with older adults. <a href="https://github.com/mayur-1997/pepper-voice-assistant">Code</a></div>
-  <div class="proj"><b>Cough detection on Nicla Voice</b> (mentored). Student project on the Syntiant NDP120 with Edge Impulse. <a href="https://github.com/mayur-1997/NiclaVoice-CoughDetection">Code</a></div>
-
-  <h3>Machine learning for wearable health</h3>
-  <div class="proj"><b>Foundation models on wearables.</b> Three benchmarks of respiratory audio foundation models: clinical operating points (CoughBench), body-coupled sensors (<a href="https://github.com/mayur-1997/bcoughbench">BCoughBench</a>) and regression of age, BMI and clinical scores (<a href="https://github.com/mayur-1997/cough-regression-benchmark">Beyond Classification</a>).</div>
-  <div class="proj"><b>Trustworthy cough detection.</b> On-device out-of-distribution filtering (<a href="https://github.com/mayur-1997/Multimodal-Cough-Detection-On-Edge">EMBC 2026</a>) and multi-signal uncertainty quantification (<a href="https://github.com/mayur-1997/secure-ai">SECURE-AI</a>).</div>
-</section>
-
-<footer>© 2026 Mayur Sanap · Last updated December 2026</footer>
+<footer>
+  <span>© 2026 Mayur Sanap</span><span>Last updated December 2026</span>
+</footer>
 
 </main>
+
 <div id="lb"><img alt=""></div>
 <script>
-(function(){var lb=document.getElementById('lb'),big=lb.querySelector('img');
-document.querySelectorAll('.pub .thumb img').forEach(function(i){i.addEventListener('click',function(){big.src=i.dataset.full||i.src;lb.classList.add('on');});});
-lb.addEventListener('click',function(){lb.classList.remove('on');});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});})();
+(function(){
+  var lb=document.getElementById('lb'), big=lb.querySelector('img');
+  document.querySelectorAll('.thumb img').forEach(function(i){ i.addEventListener('click',function(){ big.src=i.dataset.full||i.src; lb.classList.add('on'); }); });
+  lb.addEventListener('click',function(){ lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+  var list=document.getElementById('newslist'), btn=document.getElementById('morebtn');
+  if(!list.querySelector('li.old')) btn.style.display='none';
+  btn.addEventListener('click',function(){ var on=list.classList.toggle('all'); btn.textContent=on?'Show less ↑':'Show all news ↓'; });
+})();
 </script>
 </body>
 </html>
