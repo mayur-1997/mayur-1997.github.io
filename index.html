@@ -71,6 +71,8 @@
   .lead { color:var(--muted); font-size:.95rem; }
   .also { font-size:.95rem; color:var(--muted); }
 
+  figure.overview { margin:18px 0 6px; }
+  figure.overview img { width:100%; border:1px solid var(--line); border-radius:10px; cursor:zoom-in; display:block; }
   footer { border-top:1px solid var(--line); margin-top:40px; padding:18px 0 40px; font-family:var(--sans); font-size:.8rem; color:var(--faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 
   /* lightbox */
@@ -93,7 +95,7 @@
 
 <div class="topbar"><div class="wrap">
   <a class="brand" href="#top">Mayur Sanap</a>
-  <nav><a href="#about">About</a><a href="#news">News</a><a href="#current">Current work</a><a href="#research">Publications</a></nav>
+  <nav><a href="#about">About</a><a href="#overview">Research</a><a href="#news">News</a><a href="#current">Current work</a><a href="#research">Publications</a></nav>
 </div></div>
 
 <main class="wrap" id="top">
@@ -119,6 +121,12 @@
 <section id="about">
   <h2>About</h2>
   <p>I am a Ph.D. candidate in Electrical and Computer Engineering at NC State University, advised by <a href="https://ece.ncsu.edu/people/ejlobato/">Prof. Edgar J. Lobaton</a> in the Active Robotic Sensing Lab. My research sits where machine learning meets embedded hardware: I build health AI that runs on real wearable devices, from benchmarking large respiratory audio foundation models to deploying compact INT8 models on low-power microcontrollers.</p><p>My recent work studies how respiratory audio foundation models hold up on wearable sensors and at clinical operating points (KDD RelSciFM 2026, ICML SD4H 2026, and a journal paper in revision), and how to run cough detection fully on-device: BCough (MDPI Electronics 2026), a chest-worn bone-conduction cough detector on the MAX78000, and on-device out-of-distribution filtering (IEEE EMBC 2026). I also use physics-informed finite-element modeling to study how sound travels through tissue and the vocal tract.</p><p>I am currently a Ph.D. Research Intern on the Healthcare AI team at Centific. I have worked in embedded systems since 2018, at IIT Bombay, SustLabs and Renesas Electronics, writing firmware and building sensor nodes and low-power IoT systems. At NC State, I have been a teaching assistant for Wearable AI and Neural Networks, and I mentor student teams building on-device cough detection.</p><p class="callout"><b>I am looking for spring 2027 internships and full-time roles starting May 2027</b> in embedded systems, edge and on-device AI, and applied machine learning, in wearables and health and beyond. Feel free to reach out at <a href="mailto:msanap@ncsu.edu">msanap@ncsu.edu</a>.</p>
+</section>
+
+<section id="overview">
+  <h2>Research overview</h2>
+  <p>My thesis follows the sensing chain of a wearable that listens to the body: how cough and speech travel to a chest-worn sensor through the air and through the body (physics modeling), how well respiratory foundation models understand those signals (foundation models), and how to run the result on a microcontroller for days (embedded AI). Together, these build toward a physics-aware wearable that detects the wearer's cough and speech on-device.</p>
+  <figure class="overview"><img src="assets/thesis_overview.jpg" alt="Thesis overview: physics modeling, foundation models and embedded AI for a wearable that detects cough and speech on-device"></figure>
 </section>
 
 <section id="news">
@@ -295,7 +303,7 @@
 <script>
 (function(){
   var lb=document.getElementById('lb'), big=lb.querySelector('img');
-  document.querySelectorAll('.thumb img').forEach(function(i){ i.addEventListener('click',function(){ big.src=i.dataset.full||i.src; lb.classList.add('on'); }); });
+  document.querySelectorAll('.thumb img, figure.overview img').forEach(function(i){ i.addEventListener('click',function(){ big.src=i.dataset.full||i.src; lb.classList.add('on'); }); });
   lb.addEventListener('click',function(){ lb.classList.remove('on'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
   var list=document.getElementById('newslist'), btn=document.getElementById('morebtn');
