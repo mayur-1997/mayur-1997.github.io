@@ -95,6 +95,13 @@
 <section id="current">
   <h2>Current work</h2>
   <div class="pub">
+    <div class="thumb"><img src="assets/papers/pcb_thumb.jpg" data-full="assets/papers/pcb_full.jpg" alt=""></div>
+    <div class="body">
+      <div class="title">Wearable cough-monitor hardware: custom MAX78000 board and SensorTile.box data-collection unit</div>
+      <div class="note">With lab teammates, designing the next-generation cough monitor: a custom 4-layer MAX78000 board (Cough Monitor V2) that brings the microphone, sensor interfaces and neural accelerator onto one PCB. In parallel, building a SensorTile.box-based data-collection unit for recording synchronized on-body audio and motion data for future studies.</div>
+    </div>
+  </div>
+  <div class="pub">
     <div class="thumb"><img src="assets/papers/fm2mcu.png" alt=""></div>
     <div class="body">
       <div class="title">FM2MCU-Bench: from health foundation models to microcontrollers</div>
@@ -162,6 +169,7 @@
       <div class="title">On-Device Robust Cough Detection with Out-of-Distribution Detection for Real-World Acoustic Monitoring</div>
       <div class="authors">F. Xiang, <span class="me">Mayur Sanap</span>, K. Wang, J. de la Viesca, Edgar Lobaton</div>
       <div class="venue">IEEE EMBC, 2026 · <a href="https://github.com/mayur-1997/Multimodal-Cough-Detection-On-Edge">Code</a></div>
+      <div class="note">A wearable cough detector (air- and bone-conduction audio plus IMU) with a parameter-free out-of-distribution filter running alongside the INT8 CNN on the MAX78000. At 41.5% out-of-distribution contamination, it raised precision by 9.1 points and cut the false-positive rate from 43% to 29% (offline evaluation).</div>
     </div>
   </div>
   <div class="pub">
@@ -170,6 +178,7 @@
       <div class="title">SECURE-AI: Multi-Signal Uncertainty Quantification for Trustworthy Acoustic Cough Detection</div>
       <div class="authors">S. Solkhan, F. Xiang, <span class="me">Mayur Sanap</span>, G. Khatri, Edgar Lobaton</div>
       <div class="venue">arXiv:2610.23937, 2026 · <a href="https://arxiv.org/abs/2610.23937">Paper</a> · <a href="https://github.com/mayur-1997/secure-ai">Code</a></div>
+      <div class="note">Combines Monte Carlo dropout, temperature scaling and Mahalanobis distance to flag cough predictions that should not be trusted. Filtering removes about two-thirds of false positives while keeping 90% of true positives, raising precision from 59.9% to about 80%. Student-led work that I mentored.</div>
     </div>
   </div>
   <div class="pub">
@@ -205,6 +214,7 @@
       <div class="title">Data-Driven Virtual Sensing for Spatial Distribution of Temperature and Humidity</div>
       <div class="authors">A. Kowli, V. Rani, <span class="me">Mayur Sanap</span></div>
       <div class="venue">Journal of Building Engineering (Elsevier), 2022 · <a href="https://doi.org/10.1016/j.jobe.2022.105726">Paper</a></div>
+      <div class="note">Fine-grained indoor temperature and humidity sensing with fewer physical sensors: a correlation-based method picks where to place sensors, and regression-based virtual sensors estimate the rest. Data came from battery-powered wireless sensor nodes deployed in real buildings.</div>
     </div>
   </div>
   </div>
