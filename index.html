@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mayur Sanap | Embedded AI and ML for Wearable Health</title>
+  <meta name="description" content="Mayur Sanap, Ph.D. candidate in ECE at NC State. On-device AI, TinyML and foundation models for wearable health sensing.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Mayur Sanap</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <h1>Mayur Sanap</h1>
+    <p class="tagline">Embedded AI and ML for wearable health: from audio foundation models to microcontrollers</p>
+    <p class="lead">
+      Ph.D. candidate in Electrical and Computer Engineering at NC State University (expected May 2027),
+      advised by Prof. Edgar J. Lobaton. I make health foundation models work on real wearables:
+      benchmarking respiratory audio models across phone, in-ear and bone-conduction sensors,
+      distilling them for microcontrollers, and physics-informed (FEM) modeling of sound through tissue
+      and the vocal tract. 6+ years in embedded systems, the last 3+ building wearable health devices.
+    </p>
+    <div class="links">
+      <a class="btn" href="mailto:msanap@ncsu.edu">Email</a>
+      <a class="btn" href="https://github.com/mayur-1997">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mayur-sanap/">LinkedIn</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=S5GfEiMAAAAJ">Google Scholar</a>
+      <a class="btn primary" href="assets/Mayur_Sanap_Resume.pdf">Resume (PDF)</a>
+    </div>
+    <p class="note">Raleigh, NC · Open to relocation · Available from May 2027</p>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research" class="wrap">
+    <h2>Research</h2>
+    <div class="grid three">
+      <article class="card">
+        <h3>Foundation models on wearables</h3>
+        <p>Do respiratory audio foundation models hold up on wearable sensors and at clinical operating points? Benchmarks across smartphone, in-ear and bone-conduction conditions.</p>
+      </article>
+      <article class="card">
+        <h3>On-device health AI</h3>
+        <p>Custom wearable hardware, FreeRTOS C firmware, and INT8 models distilled from foundation models to run on microcontrollers within tight RAM, latency and energy budgets.</p>
+      </article>
+      <article class="card">
+        <h3>Physics-informed body acoustics</h3>
+        <p>Finite-element (FEniCSx) models of how sound travels through tissue and the vocal tract, used to understand sensors and train fast surrogate models.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <div class="grid two">
+
+      <article class="card project">
+        <h3>BCough: on-device cough detection</h3>
+        <p>Chest-worn bone-conduction cough detector (bone-conduction mic, 6-axis IMU, MAX78000) with FreeRTOS C firmware: DMA-driven 16 kHz audio (I2S/PDM), I2C IMU and an on-chip mel front end.</p>
+        <ul class="facts">
+          <li>INT8 CNN in 90 KB of 128 KB RAM</li>
+          <li>15–16 ms and ~20 µJ per inference</li>
+          <li>0.80 macro-F1, 0.89 AUROC (leave-one-subject-out, 5 participants)</li>
+        </ul>
+        <p class="tags">MAX78000 · FreeRTOS · Embedded C · INT8</p>
+        <p class="more"><a href="#">Paper</a> · <a href="#">Code</a></p>
+      </article>
+
+      <article class="card project">
+        <h3>FM2MCU-Bench</h3>
+        <p>Distilling 5 health-audio foundation models into 8K–182K-parameter INT8 students compiled for 4 MCUs from 3 vendors (MAX78000, STM32N6, STM32U5, ESP32-S3).</p>
+        <ul class="facts">
+          <li>Students retain 95–101% of teacher AUROC on 3 disease tasks (validation)</li>
+          <li>≤0.003 AUROC lost to INT8 quantization</li>
+          <li>On-board latency and energy profiling in progress</li>
+        </ul>
+        <p class="tags">Distillation · ai8x · ST Edge AI · ESP-DL</p>
+        <p class="more">In progress</p>
+      </article>
+
+      <article class="card project">
+        <h3>CoughBench</h3>
+        <p>Benchmark of 5 respiratory audio foundation models (incl. OPERA, HeAR) on 43 phone and wearable tasks.</p>
+        <ul class="facts">
+          <li>High AUROC hid clinical failure: the best model caught only 19% of PCR-confirmed COVID-19 at 95% specificity</li>
+        </ul>
+        <p class="tags">Foundation models · Clinical evaluation</p>
+        <p class="more">J. Healthc. Inform. Res. (in revision)</p>
+      </article>
+
+      <article class="card project">
+        <h3>BCoughBench</h3>
+        <p>5 respiratory foundation models on 12 tasks under 5 simulated in-ear and bone/vibration sensor conditions.</p>
+        <ul class="facts">
+          <li>Mean AUROC fell from 0.79 on smartphones to 0.69–0.72</li>
+        </ul>
+        <p class="tags">Body-coupled sensing · Robustness</p>
+        <p class="more"><a href="#">Paper</a></p>
+      </article>
+
+      <article class="card project">
+        <h3>Air/bone-conduction audio fusion</h3>
+        <p>Band-gated fusion of air- and bone-conduction audio into one spectrogram, halving the input of two-channel stacking (16 vs. 32 KB).</p>
+        <ul class="facts">
+          <li>INT8 model on MAX78000 in 90 KB of 128 KB RAM at 14–15 ms</li>
+        </ul>
+        <p class="tags">Sensor fusion · MAX78000</p>
+      </article>
+
+      <article class="card project">
+        <h3>On-device OOD filtering</h3>
+        <p>Parameter-free out-of-distribution filter for a MAX78000-deployed cough CNN (IEEE EMBC 2026, co-author).</p>
+        <ul class="facts">
+          <li>Offline at 41.5% OOD contamination: +9.1 points precision, false-positive rate 43% → 29%</li>
+        </ul>
+        <p class="tags">Robustness · Edge AI</p>
+      </article>
+
+      <article class="card project">
+        <h3>Bone conduction through tissue (FEM)</h3>
+        <p>Validated FEniCSx finite-element simulator of bone conduction through a gel phantom, a 22-position sensor protocol, and a PyTorch sim-to-real pipeline (CORAL, DANN).</p>
+        <ul class="facts">
+          <li>Locking-free formulation cut error vs. measured tones from 16.0 to 7.0 dB</li>
+        </ul>
+        <p class="tags">FEniCSx · Physics-informed ML</p>
+      </article>
+
+      <article class="card project">
+        <h3>MRI-to-voice</h3>
+        <p>Pipeline from MRI to voice: nnU-Net airway segmentation → FEniCSx Helmholtz FEM → formant prediction.</p>
+        <ul class="facts">
+          <li>FEM solver validated on 43 of 44 3D-printed vocal tracts</li>
+          <li>Fast 1D tube models match 3D FEM formants within 1.3–1.9% on unseen speakers</li>
+        </ul>
+        <p class="tags">FEM · Medical imaging · Acoustics</p>
+      </article>
+
+      <article class="card project">
+        <h3>Offline voice assistant for Pepper</h3>
+        <p>On-device assistant (Whisper ASR, Phi-3.5 via Ollama, sentiment model, state machine) on Jetson AGX Orin with no cloud, for conversations with older adults.</p>
+        <ul class="facts">
+          <li>4–6 s end-to-end</li>
+        </ul>
+        <p class="tags">Local LLMs · Jetson · Robotics</p>
+        <p class="more"><a href="#">Code</a></p>
+      </article>
+
+      <article class="card project">
+        <h3>Wearable data platform</h3>
+        <p>ESP32 Wi-Fi/BLE sensor firmware, a mobile app and an AWS backend (Cognito, S3, Amplify) streaming real-time sensor data to SageMaker models.</p>
+        <p class="tags">ESP32 · AWS · IoT</p>
+        <p class="more"><a href="#">Code</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications" class="wrap">
+    <h2>Selected publications</h2>
+    <p class="note">11 published. Full list on <a href="https://scholar.google.com/citations?user=S5GfEiMAAAAJ">Google Scholar</a>.</p>
+    <ol class="pubs">
+      <li><b>M. Sanap</b>, P. Desikan, E. Lobaton. CoughBench: Evaluating Respiratory Acoustic Foundation Models for Clinical Deployment from Smartphones to Real Wearable Hardware. <i>J. Healthc. Inform. Res.</i> (in revision).</li>
+      <li><b>M. Sanap</b>, P. Desikan, E. Lobaton. Beyond Classification: A Cough Regression Benchmark for Respiratory Acoustic Foundation Models. <i>ICML SD4H Workshop</i>, 2026.</li>
+      <li><b>M. Sanap</b>, P. Desikan, E. Lobaton. BCoughBench: Benchmarking Respiratory Acoustic Foundation Models Under Body-Coupled Wearable Sensor Conditions. <i>KDD RelSciFM Workshop</i>, 2026.</li>
+      <li><b>M. Sanap</b>, J. de la Viesca, A. Shah, S. Dalal, E. Lobaton. BCough: Design and Evaluation of a Bone-Conduction Embedded AI Platform for On-Device Cough Detection. <i>MDPI Electronics</i>, 2026.</li>
+      <li>F. Xiang, <b>M. Sanap</b>, K. Wang, J. de la Viesca, E. Lobaton. On-Device Robust Cough Detection with Out-of-Distribution Detection for Real-World Acoustic Monitoring. <i>IEEE EMBC</i>, 2026.</li>
+      <li>A. Kowli, V. Rani, <b>M. Sanap</b>. Data-Driven Virtual Sensing for Spatial Distribution of Temperature and Humidity. <i>J. Build. Eng.</i> (Elsevier), 2022.</li>
+    </ol>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="item"><span class="when">Jan 2026 – Present</span><div><b>Ph.D. Research Intern, Healthcare AI</b> · Centific Global Solutions (remote)</div></div>
+      <div class="item"><span class="when">Jan 2023 – Present</span><div><b>Graduate Research Assistant</b> · Active Robotic Sensing Lab, NC State University</div></div>
+      <div class="item"><span class="when">May 2023 – Dec 2023</span><div><b>Application Engineer Intern</b> · Renesas Electronics, Morrisville, NC</div></div>
+      <div class="item"><span class="when">Jan 2022 – Jul 2022</span><div><b>Embedded Systems Engineer</b> · SustLabs, Mumbai</div></div>
+      <div class="item"><span class="when">Nov 2018 – Jan 2022</span><div><b>Project Research Assistant</b> · Electrical Engineering, IIT Bombay</div></div>
+    </div>
+
+    <h3 class="sub">Education</h3>
+    <div class="timeline">
+      <div class="item"><span class="when">Expected May 2027</span><div><b>Ph.D., Electrical and Computer Engineering</b> · North Carolina State University</div></div>
+      <div class="item"><span class="when">May 2018</span><div><b>B.E., Electronics Engineering</b> · Sardar Patel Institute of Technology, Mumbai</div></div>
+    </div>
+
+    <h3 class="sub">Teaching and service</h3>
+    <ul class="plain">
+      <li>TA for two NC State courses (Wearable AI; Neural Networks); mentored senior design teams (2023–2025) building real-time cough detection on MAX78000.</li>
+      <li>Peer reviewer for <i>Medical &amp; Biological Engineering &amp; Computing</i> (Springer), IEEE EMBC 2026, IEEE ICHI 2026, AAAI-27 workshops and an IEEE CCNC 2027 workshop.</li>
+      <li>RoboSub 2021: 3rd overall as Senior Electrical Advisor, AUV-IITB. Solar Decathlon Design Challenge 2021: 2nd place as Automation Lead, Team Shunya.</li>
+    </ul>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="wrap contact">
+    <h2>Contact</h2>
+    <p>I'm looking for full-time roles in embedded AI, on-device ML and ML for wearable health from May 2027. I'd be glad to hear from you.</p>
+    <p><a class="btn primary" href="mailto:msanap@ncsu.edu">msanap@ncsu.edu</a></p>
+  </section>
+
+</main>
+
+<footer class="wrap footer">
+  <p>© 2026 Mayur Sanap</p>
+</footer>
+
+</body>
+</html>
