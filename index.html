@@ -63,7 +63,7 @@
   </div>
 </header>
 
-<nav><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#projects">Projects</a></nav>
+<nav><a href="#about">About</a><a href="#news">News</a><a href="#current">Current work</a><a href="#research">Research</a><a href="#projects">Projects</a></nav>
 
 <section id="about">
   <h2>About</h2>
@@ -90,6 +90,31 @@
     <li><span class="date">May 2023</span><span>Joined Renesas Electronics (Morrisville, NC) as an Application Engineer Intern.</span></li>
     <li><span class="date">Jan 2023</span><span>Started my Ph.D. in ECE at NC State in Prof. Edgar Lobaton's Active Robotic Sensing Lab.</span></li>
   </ul>
+</section>
+
+<section id="current">
+  <h2>Current work</h2>
+  <div class="pub">
+    <div class="thumb"><img src="assets/papers/fm2mcu.png" alt=""></div>
+    <div class="body">
+      <div class="title">FM2MCU-Bench: from health foundation models to microcontrollers</div>
+      <div class="note">Distilling 5 health-audio foundation models into 8K–182K-parameter INT8 student models compiled for 4 microcontrollers from 3 vendors (MAX78000, STM32N6, STM32U5, ESP32-S3). On validation, students keep 95–101% of the teacher's AUROC on 3 disease tasks, with at most 0.003 AUROC lost to INT8 quantization. On-board latency and energy profiling is in progress.</div>
+    </div>
+  </div>
+  <div class="pub">
+    <div class="thumb"><img src="assets/papers/vocal_thumb.jpg" data-full="assets/papers/vocal_full.png" alt=""></div>
+    <div class="body">
+      <div class="title">MRI-to-voice: physics-informed vocal tract acoustics</div>
+      <div class="note">A pipeline from MRI to voice: nnU-Net airway segmentation, FEniCSx Helmholtz finite-element acoustics, and formant prediction. The FEM solver is validated on 43 of 44 3D-printed vocal tracts, and fast 1D tube models match 3D FEM formants within 1.3–1.9% on unseen speakers.</div>
+    </div>
+  </div>
+  <div class="pub">
+    <div class="thumb"><img src="assets/papers/gel_thumb.jpg" data-full="assets/papers/gel_full.png" alt=""></div>
+    <div class="body">
+      <div class="title">Bone conduction through tissue: gel phantom FEM and sim-to-real</div>
+      <div class="note">A validated FEniCSx finite-element simulator of bone conduction through a gel phantom, a 22-position sensor protocol, and a PyTorch sim-to-real pipeline (CORAL, DANN). A locking-free formulation cut the error against measured tones from 16.0 to 7.0 dB.</div>
+    </div>
+  </div>
 </section>
 
 <section id="research">
@@ -191,7 +216,6 @@
 
   <h3>Embedded systems and edge AI</h3>
   <div class="proj"><b>BCough firmware.</b> FreeRTOS C on MAX78000: DMA-driven 16 kHz audio (I2S/PDM), I2C IMU, on-chip mel front end and INT8 inference in 90 KB of RAM. <a href="https://github.com/mayur-1997/bcough">Code</a></div>
-  <div class="proj"><b>FM2MCU-Bench</b> (in progress). Distilling 5 health-audio foundation models into small INT8 models for 4 microcontrollers from 3 vendors (MAX78000, STM32N6, STM32U5, ESP32-S3).</div>
   <div class="proj"><b>Air/bone-conduction fusion.</b> Band-gated fusion of air and bone-conduction audio into one spectrogram, halving the model input; runs on MAX78000 at 14–15 ms.</div>
   <div class="proj"><b>Edge-to-cloud wearable platform.</b> ESP32-C3 BLE firmware, an iOS app and an AWS backend. <a href="https://github.com/mayur-1997/Edge-to-Cloud-Framework-for-Wearable-Devices">Code</a></div>
   <div class="proj"><b>Mussel 3D imager.</b> ESP32-CAM and servo turntable with 3D-printed parts, feeding NeRF 3D reconstruction of mussels. <a href="https://github.com/mayur-1997/Mussel-3DImager">Code</a></div>
@@ -201,8 +225,6 @@
   <h3>Machine learning for wearable health</h3>
   <div class="proj"><b>Foundation models on wearables.</b> Three benchmarks of respiratory audio foundation models: clinical operating points (CoughBench), body-coupled sensors (<a href="https://github.com/mayur-1997/bcoughbench">BCoughBench</a>) and regression of age, BMI and clinical scores (<a href="https://github.com/mayur-1997/cough-regression-benchmark">Beyond Classification</a>).</div>
   <div class="proj"><b>Trustworthy cough detection.</b> On-device out-of-distribution filtering (<a href="https://github.com/mayur-1997/Multimodal-Cough-Detection-On-Edge">EMBC 2026</a>) and multi-signal uncertainty quantification (<a href="https://github.com/mayur-1997/secure-ai">SECURE-AI</a>).</div>
-  <div class="proj"><b>Physics-informed body acoustics.</b> FEniCSx finite-element models of sound through gel phantoms, with sim-to-real transfer (CORAL, DANN).</div>
-  <div class="proj"><b>MRI-to-voice.</b> nnU-Net airway segmentation, FEM acoustics and formant prediction; FEM solver validated on 43 of 44 3D-printed vocal tracts.</div>
 </section>
 
 <footer>© 2026 Mayur Sanap · Last updated December 2026</footer>
@@ -211,7 +233,7 @@
 <div id="lb"><img alt=""></div>
 <script>
 (function(){var lb=document.getElementById('lb'),big=lb.querySelector('img');
-document.querySelectorAll('.pub .thumb img').forEach(function(i){i.addEventListener('click',function(){big.src=i.src;lb.classList.add('on');});});
+document.querySelectorAll('.pub .thumb img').forEach(function(i){i.addEventListener('click',function(){big.src=i.dataset.full||i.src;lb.classList.add('on');});});
 lb.addEventListener('click',function(){lb.classList.remove('on');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});})();
 </script>
